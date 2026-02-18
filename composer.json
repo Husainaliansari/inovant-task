@@ -37,10 +37,7 @@
     },
     "scripts": {
         "setup": [
-            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
-            "@php artisan key:generate --ansi",
-            "@php artisan storage:link --ansi",
-            "@php artisan migrate:fresh --seed --ansi"
+            "@php -r \"if (strtoupper(substr(PHP_OS, 0, 3)) === 'WIN') { passthru('setup.bat'); } else { passthru('bash setup.sh'); }\""
         ],
         "dev": [
             "Composer\\Config::disableProcessTimeout",

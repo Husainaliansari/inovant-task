@@ -23,10 +23,11 @@ class DatabaseSeeder extends Seeder
             'password' => bcrypt('password'),
         ]);
 
-        // Seed products and cart
+        // Seed products, cart, and orders
         $this->call([
             ProductSeeder::class,
             CartSeeder::class,
+            OrderSeeder::class,
         ]);
     }
 }
